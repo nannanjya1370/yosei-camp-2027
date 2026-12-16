@@ -98,6 +98,11 @@
   .tl-time{font-weight:800; font-size:13px; color:#3d8bff;}
   .tl-title{font-weight:800; font-size:16px;}
   .tl-note{font-size:13px; color:#6b84a6;}
+  .sub-list{list-style:none; margin-top:6px;}
+  .sub-list li{
+    font-size:14px; font-weight:700; color:#43597a; padding:3px 0;
+  }
+  .sub-list li::before{content:"・"; color:var(--accent); font-weight:900;}
   .yes{
     font-family:"Trebuchet MS",Verdana,sans-serif; font-weight:900; font-style:italic;
     letter-spacing:.08em; font-size:1.15em;
@@ -278,7 +283,11 @@
         <div class="tl-item party">
           <div class="tl-time">18:00</div>
           <div class="tl-title">宴会スタート🍻</div>
-          <div class="tl-note">株主総会（表彰式・収支発表 など）／ 余興① ／ 余興②</div>
+          <ul class="sub-list">
+            <li>株主総会（表彰式・収支発表 など）</li>
+            <li>余興①</li>
+            <li>余興②</li>
+          </ul>
         </div>
         <div class="tl-item party">
           <div class="tl-time">21:00</div>
