@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027年 妖精会合宿 〜羽ばたけ2027〜</title>
+<style>
+  :root{
+    --sky:#7cc6ff; --sky2:#b8e0ff; --ink:#1b2a44; --accent:#ff7aa2;
+    --gold:#ffd166; --card:#ffffff; --soft:#eef6ff;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
+    color:var(--ink); background:var(--soft); line-height:1.7;
+    -webkit-text-size-adjust:100%;
+  }
+  a{color:inherit;}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative; overflow:hidden; text-align:center; color:#fff;
+    padding:72px 20px 88px;
+    background:linear-gradient(160deg,#5bb8ff 0%,#7cc6ff 40%,#b8e0ff 100%);
+  }
+  .hero::after{
+    content:""; position:absolute; left:0; right:0; bottom:-1px; height:60px;
+    background:var(--soft);
+    clip-path:polygon(0 60%,10% 40%,25% 70%,40% 35%,55% 65%,70% 30%,85% 60%,100% 35%,100% 100%,0 100%);
+  }
+  .hero .year{
+    display:inline-block; letter-spacing:.3em; font-size:14px; font-weight:700;
+    background:rgba(255,255,255,.25); padding:6px 16px; border-radius:999px; margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(28px,8vw,52px); font-weight:900; letter-spacing:.04em;
+    text-shadow:0 4px 18px rgba(0,60,120,.25); margin-bottom:10px;
+  }
+  .hero .sub{
+    font-size:clamp(16px,4.5vw,24px); font-weight:800; color:var(--gold);
+    text-shadow:0 2px 8px rgba(0,40,90,.3);
+  }
+  .wings{font-size:clamp(30px,10vw,56px); margin-bottom:6px;}
+
+  /* ===== Layout ===== */
+  .wrap{max-width:860px; margin:0 auto; padding:0 18px 60px;}
+  section{margin-top:40px;}
+  h2{
+    font-size:22px; font-weight:900; color:var(--ink);
+    display:flex; align-items:center; gap:10px; margin-bottom:16px;
+  }
+  h2 .dot{width:12px; height:12px; border-radius:50%; background:var(--accent);}
+
+  /* ===== Overview cards ===== */
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px;}
+  .info{
+    background:var(--card); border-radius:16px; padding:16px 18px;
+    box-shadow:0 6px 20px rgba(60,120,200,.08);
+  }
+  .info .label{font-size:12px; color:#6b84a6; font-weight:700; letter-spacing:.05em;}
+  .info .val{font-size:18px; font-weight:800; margin-top:4px;}
+  .info.wide{grid-column:1 / -1;}
+  .badge{
+    display:inline-block; background:var(--accent); color:#fff; font-weight:800;
+    font-size:12px; padding:3px 10px; border-radius:999px; margin-left:6px;
+  }
+
+  /* ===== Cars ===== */
+  .cars{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+  .car{
+    background:var(--card); border-radius:18px; padding:18px; text-align:center;
+    box-shadow:0 6px 20px rgba(60,120,200,.08); border-top:6px solid #ff9e3d;
+  }
+  .car.blue{border-top-color:#3d8bff;}
+  .car .emoji{font-size:40px;}
+  .car .name{font-weight:900; font-size:16px; margin:6px 0 10px;}
+  .car ul{list-style:none; display:flex; flex-wrap:wrap; gap:6px; justify-content:center;}
+  .car li{
+    background:var(--soft); border-radius:999px; padding:5px 12px; font-weight:700; font-size:14px;
+  }
+  .car li.guest{opacity:.6;}
+
+  /* ===== Timeline ===== */
+  .day-tab{
+    display:inline-block; background:var(--sky); color:#fff; font-weight:900;
+    padding:8px 20px; border-radius:999px; margin-bottom:8px; font-size:16px;
+  }
+  .day-tab.d2{background:var(--accent);}
+  .timeline{position:relative; margin:10px 0 26px 8px; padding-left:26px;
+    border-left:3px dashed #bcd6f5;}
+  .tl-item{position:relative; margin-bottom:16px;}
+  .tl-item::before{
+    content:""; position:absolute; left:-34px; top:4px; width:14px; height:14px;
+    background:#fff; border:3px solid var(--sky); border-radius:50%;
+  }
+  .tl-item.party::before{border-color:var(--accent);}
+  .tl-time{font-weight:800; font-size:13px; color:#3d8bff;}
+  .tl-title{font-weight:800; font-size:16px;}
+  .tl-note{font-size:13px; color:#6b84a6;}
+  .yes{
+    font-family:"Trebuchet MS",Verdana,sans-serif; font-weight:900; font-style:italic;
+    letter-spacing:.08em; font-size:1.15em;
+    background:linear-gradient(90deg,#ff7aa2,#ffd166,#7cc6ff,#ff7aa2);
+    background-size:300% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:0 0 14px rgba(255,122,162,.45);
+    animation:yesflow 4s linear infinite;
+  }
+  @keyframes yesflow{to{background-position:300% 0;}}
+  .fun{
+    background:#fff; border-radius:14px; padding:12px 16px; margin-top:8px;
+    box-shadow:0 4px 14px rgba(60,120,200,.08);
+  }
+  .fun .hd{font-weight:900; color:var(--accent); margin-bottom:6px; font-size:14px;}
+  .fun ul{list-style:none;}
+  .fun li{padding:4px 0; font-weight:700; border-bottom:1px dashed #eef1f6;}
+  .fun li:last-child{border:none;}
+  .fun li .ico{margin-right:6px;}
+
+  /* ===== Night party card ===== */
+  .fun.night{
+    position:relative; overflow:hidden; text-align:center;
+    background:linear-gradient(120deg,#ffd166,#ff4da6,#8a2be2,#00e5ff,#ff4da6,#ffd166);
+    background-size:400% 400%;
+    animation:giragira 7s ease infinite;
+    border:2px solid rgba(255,255,255,.35);
+    box-shadow:0 12px 34px rgba(138,43,226,.5), 0 0 24px rgba(255,77,166,.45) inset;
+  }
+  @keyframes giragira{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+  .fun.night::before{
+    content:""; position:absolute; inset:-50%;
+    background:
+      radial-gradient(circle,rgba(255,255,255,.9) 0 1.5px,transparent 2.5px) 0 0/22px 22px,
+      radial-gradient(circle,rgba(255,209,102,.7) 0 2px,transparent 3px) 11px 11px/34px 34px;
+    animation:twinkle 4s linear infinite; pointer-events:none; mix-blend-mode:screen;
+  }
+  @keyframes twinkle{0%{transform:translate(0,0);opacity:.5;}50%{opacity:1;}100%{transform:translate(22px,22px);opacity:.5;}}
+  .fun.night .disco{
+    font-size:38px; line-height:1; margin:0 auto 8px;
+    display:block; width:1.2em; text-align:center;
+    position:relative; z-index:2;
+    transform-origin:50% 50%;
+    animation:spin 2.5s linear infinite;
+    filter:drop-shadow(0 0 12px rgba(124,198,255,.9));
+  }
+  @keyframes spin{from{transform:rotateY(0deg);}to{transform:rotateY(360deg);}}
+  .fun.night .hd{
+    color:#fff; font-size:17px; margin-bottom:2px;
+    text-shadow:0 0 12px rgba(255,122,162,.9);
+  }
+  .fun.night .night-sub{
+    color:#ffd166; font-weight:800; font-size:13px; letter-spacing:.08em; margin-bottom:12px;
+  }
+  .fun.night ul{display:inline-block; text-align:left;}
+  .fun.night li{
+    color:#fff; font-weight:800; border-bottom:1px dashed rgba(255,255,255,.18);
+    padding:8px 2px;
+  }
+  .fun.night .night-foot{
+    margin-top:12px; color:#b8e0ff; font-weight:800; font-size:13px; letter-spacing:.05em;
+    animation:pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:.6;}50%{opacity:1;}}
+
+  /* ===== generic list cards ===== */
+  .list{background:var(--card); border-radius:16px; padding:16px 20px;
+    box-shadow:0 6px 20px rgba(60,120,200,.08);}
+  .list ul{list-style:none;}
+  .list li{padding:7px 0; border-bottom:1px dashed #eef1f6; font-weight:600;}
+  .list li:last-child{border:none;}
+  .list li::before{content:"✔ "; color:var(--sky);}
+  .warn li::before{content:"⚠️ "; }
+
+  .gal-btn{
+    display:inline-block; background:linear-gradient(135deg,#ff7aa2,#ffb347);
+    color:#fff; font-weight:900; font-size:16px; letter-spacing:.03em;
+    padding:14px 30px; border-radius:999px; text-decoration:none;
+    box-shadow:0 8px 20px rgba(255,122,162,.35);
+  }
+  .gal-btn:active{transform:translateY(1px);}
+  .cta{text-align:center; margin-top:30px;}
+  .cta a{
+    display:inline-block; background:var(--ink); color:#fff; font-weight:800;
+    padding:12px 24px; border-radius:999px; text-decoration:none;
+    box-shadow:0 6px 18px rgba(27,42,68,.3);
+  }
+  footer{text-align:center; color:#8aa0bd; font-size:13px; padding:30px 0 50px;}
+  .tbd{color:#b9a24a; font-weight:800;}
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wings">🧚✨</div>
+    <span class="year">2027 FAIRY CAMP</span>
+    <h1>妖精会合宿</h1>
+    <div class="sub">〜 羽ばたけ2027 〜</div>
+  </header>
+
+  <div class="wrap">
+
+    <!-- 開催概要 -->
+    <section id="info">
+      <h2><span class="dot"></span>開催概要</h2>
+      <div class="grid">
+        <div class="info wide">
+          <div class="label">日程</div>
+          <div class="val">2027年1月9日(土) 〜 10日(日) <span class="badge">1泊2日</span></div>
+        </div>
+        <div class="info">
+          <div class="label">集合場所</div>
+          <div class="val">志んぐ荘</div>
+        </div>
+        <div class="info">
+          <div class="label">集合時間</div>
+          <div class="val">13:00 <span class="badge">厳厳厳守</span></div>
+        </div>
+        <div class="info">
+          <div class="label">1日目 会場・宿泊</div>
+          <div class="val">志んぐ荘</div>
+        </div>
+        <div class="info">
+          <div class="label">2日目 会場</div>
+          <div class="val">ヒガシマル醤油<br>記念館</div>
+        </div>
+        <div class="info wide">
+          <div class="label">参加費</div>
+          <div class="val tbd">未定</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 車分け -->
+    <section id="cars">
+      <h2><span class="dot"></span>車分け・乗り合わせ</h2>
+      <div class="cars">
+        <div class="car">
+          <div class="emoji">🚗</div>
+          <div class="name">1号車</div>
+          <ul>
+            <li>稲富</li><li>大矢</li><li>長江</li><li>畑生</li><li>安村</li>
+          </ul>
+        </div>
+        <div class="car blue">
+          <div class="emoji">🚙</div>
+          <div class="name">2号車</div>
+          <ul>
+            <li>金谷</li><li>木原</li><li>徳野</li><li>高橋</li><li>平</li><li class="guest">（池田）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- スケジュール -->
+    <section id="schedule">
+      <h2><span class="dot"></span>スケジュール</h2>
+
+      <div class="day-tab">◾︎ 1日目</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">13:00</div>
+          <div class="tl-title">現地集合（志んぐ荘）</div>
+          <div class="tl-note">※ 厳厳厳守！遅刻厳禁</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">13:15</div>
+          <div class="tl-title">体育館までバスで移動 🚌</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">13:30</div>
+          <div class="tl-title">開会式</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">14:00</div>
+          <div class="tl-title">開運！福男決定戦 <span style="font-size:20px;">⛩️🎍🌅</span></div>
+        </div>
+        <div class="tl-item party">
+          <div class="tl-time">18:00</div>
+          <div class="tl-title">宴会スタート🍻</div>
+          <div class="tl-note">株主総会（表彰式・収支発表 など）／ 余興① ／ 余興②</div>
+        </div>
+        <div class="tl-item party">
+          <div class="tl-time">21:00</div>
+          <div class="tl-title">二次会（オールナイト会場 <span class="yes">YES</span>）</div>
+          <div class="fun night">
+            <ul>
+              <li><span class="ico">🎤</span>池田純のすべらない話</li>
+              <li><span class="ico">❓</span>超超超超超難問クイズ</li>
+              <li><span class="ico">💨</span>屁こき人狼</li>
+              <li><span class="ico">🏆</span>C-1グランプリ</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-tab d2">◾︎ 2日目</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">10:00</div>
+          <div class="tl-title">ヒガシマル醤油選手権</div>
+          <div class="tl-note">＠ヒガシマル醤油記念館</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">12:00</div>
+          <div class="tl-title">昼食</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">13:00</div>
+          <div class="tl-title">解散</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2><span class="dot"></span>画像・動画 保管庫</h2>
+      <div class="list" style="text-align:center;">
+        <p style="font-weight:700; margin-bottom:14px;">📸 合宿の思い出をここに集めよう！<br><span style="font-size:13px; color:#6b84a6;">下のボタンから、誰でも画像・動画をアップロード＆閲覧できます</span></p>
+        <a class="gal-btn" href="https://drive.google.com/drive/folders/1c7Ov-cxmznLfDdWVvoCWLJU7fnBqYvYT" target="_blank">📂 保管庫をひらく</a>
+      </div>
+    </section>
+
+    <footer>
+      2027年 高槻妖精会 合宿 🧚 羽ばたけ2027<br>
+      ※時間（仮）・参加費などは確定次第更新します
+    </footer>
+
+  </div>
+</body>
+</html>
