@@ -207,11 +207,19 @@
     background:var(--card); border-radius:18px; padding:22px 20px; text-align:center;
     box-shadow:0 6px 20px rgba(60,120,200,.08); border-top:5px solid var(--sky);
   }
-  .greet .g-main{font-size:16px; font-weight:800; line-height:1.9; color:var(--ink);}
-  .greet .g-main b{color:var(--accent);}
+  .greet .g-lead{font-size:14px; font-weight:800; color:#6b84a6; margin-bottom:12px;}
+  .greet .g-theme{
+    font-size:clamp(18px,5.2vw,26px); font-weight:900; line-height:1.6;
+    background:linear-gradient(90deg,#ff7aa2,#ff9e3d,#ffd166);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:0 2px 10px rgba(255,122,162,.25);
+    padding:14px 10px; margin-bottom:18px;
+    border-top:2px dashed #ffd1a8; border-bottom:2px dashed #ffd1a8;
+  }
   .greet .g-sub{
     margin-top:14px; font-size:14px; font-weight:700; line-height:1.9; color:#43597a;
   }
+  .greet .g-sub b{color:var(--accent);}
 </style>
 </head>
 <body>
@@ -227,8 +235,10 @@
     <!-- ごあいさつ -->
     <section id="greeting">
       <div class="greet">
-        <p class="g-main">ともに戦い、ともに笑い、ときにぶつかりながら——<br>この合宿を通じて、<b>高槻妖精会の絆</b>をさらに深める最高の旅にしたいと思っています。</p>
-        <p class="g-sub">コートの上では一球入魂。日頃の練習の成果を信じて、たくさん勝ち星をつかみにいきましょう。<br>妖精たちの大暴れ、期待しています！🏸🔥</p>
+        <p class="g-lead">今年のテーマはこちら💁</p>
+        <p class="g-theme">勝っても負けても<br>お祭り騒ぎでよかばい！<br>ファイト！ファイト！ばい！！</p>
+        <p class="g-sub">此度ご参加いただくフェアリーの皆様には、たくさんの勝負事に挑んでいただきます。<br>とにかく勝ちを掴みにいってください！！</p>
+        <p class="g-sub">ともに戦い、ともに笑う。<br>この合宿を通じて、<b>高槻妖精会の絆</b>をさらに深める旅にしたいと思っています。<br>何より、勝っても負けてもお祭り騒ぎです。<br>ぜひ皆で楽しい2日間にしましょう！！</p>
       </div>
     </section>
 
