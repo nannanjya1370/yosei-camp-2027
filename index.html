@@ -204,22 +204,35 @@
   footer{text-align:center; color:#8aa0bd; font-size:13px; padding:30px 0 50px;}
   .tbd{color:#b9a24a; font-weight:800;}
   .greet{
-    background:var(--card); border-radius:18px; padding:22px 20px; text-align:center;
-    box-shadow:0 6px 20px rgba(60,120,200,.08); border-top:5px solid var(--sky);
+    position:relative; overflow:hidden; text-align:center;
+    border-radius:20px; padding:34px 22px;
+    background:
+      radial-gradient(120% 120% at 50% 0%, #1e2a4a 0%, #0f1830 60%, #0a1020 100%);
+    box-shadow:0 14px 36px rgba(10,16,32,.4);
+    border:1px solid rgba(124,198,255,.25);
   }
-  .greet .g-lead{font-size:14px; font-weight:800; color:#6b84a6; margin-bottom:12px;}
+  .greet::before{
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(60% 40% at 20% 10%, rgba(255,122,162,.22), transparent 70%),
+      radial-gradient(60% 40% at 85% 90%, rgba(124,198,255,.22), transparent 70%);
+    pointer-events:none;
+  }
+  .greet .g-label{
+    position:relative; display:inline-block; margin-bottom:16px;
+    font-size:11px; letter-spacing:.35em; font-weight:800; color:#8fb6e8;
+    padding:5px 16px; border:1px solid rgba(143,182,232,.4); border-radius:999px;
+  }
   .greet .g-theme{
-    font-size:clamp(18px,5.2vw,26px); font-weight:900; line-height:1.6;
-    background:linear-gradient(90deg,#ff7aa2,#ff9e3d,#ffd166);
+    position:relative; font-size:clamp(20px,6vw,30px); font-weight:900; line-height:1.55;
+    letter-spacing:.02em;
+    background:linear-gradient(100deg,#ffd166,#ff7aa2,#7cc6ff,#ffd166);
+    background-size:250% 100%;
     -webkit-background-clip:text; background-clip:text; color:transparent;
-    text-shadow:0 2px 10px rgba(255,122,162,.25);
-    padding:14px 10px; margin-bottom:18px;
-    border-top:2px dashed #ffd1a8; border-bottom:2px dashed #ffd1a8;
+    filter:drop-shadow(0 2px 14px rgba(255,122,162,.45));
+    animation:themeflow 6s linear infinite;
   }
-  .greet .g-sub{
-    margin-top:14px; font-size:14px; font-weight:700; line-height:1.9; color:#43597a;
-  }
-  .greet .g-sub b{color:var(--accent);}
+  @keyframes themeflow{to{background-position:250% 0;}}
 </style>
 </head>
 <body>
@@ -235,6 +248,7 @@
     <!-- ごあいさつ -->
     <section id="greeting">
       <div class="greet">
+        <span class="g-label">2027 THEME</span>
         <p class="g-theme">勝っても負けても<br>お祭り騒ぎでよかばい！<br>ファイト！ファイト！ばい！！</p>
       </div>
     </section>
