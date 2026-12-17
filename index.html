@@ -218,10 +218,12 @@
       radial-gradient(60% 40% at 85% 90%, rgba(124,198,255,.22), transparent 70%);
     pointer-events:none;
   }
-  .greet .g-label{
-    position:relative; display:inline-block; margin-bottom:16px;
-    font-size:11px; letter-spacing:.35em; font-weight:800; color:#8fb6e8;
-    padding:5px 16px; border:1px solid rgba(143,182,232,.4); border-radius:999px;
+  .g-label-wrap{text-align:center; margin-bottom:10px;}
+  .g-label{
+    display:inline-block;
+    font-size:11px; letter-spacing:.35em; font-weight:800; color:#3d5a86;
+    padding:5px 16px; border:1px solid rgba(61,90,134,.35); border-radius:999px;
+    background:#fff;
   }
   .greet .g-theme{
     position:relative; font-size:clamp(20px,6vw,30px); font-weight:900; line-height:1.55;
@@ -247,8 +249,8 @@
 
     <!-- ごあいさつ -->
     <section id="greeting">
+      <div class="g-label-wrap"><span class="g-label">2027 THEME</span></div>
       <div class="greet">
-        <span class="g-label">2027 THEME</span>
         <p class="g-theme">勝っても負けても<br>お祭り騒ぎでよかばい！<br>ファイト！ファイト！ばい！！</p>
       </div>
     </section>
