@@ -203,6 +203,15 @@
   }
   footer{text-align:center; color:#8aa0bd; font-size:13px; padding:30px 0 50px;}
   .tbd{color:#b9a24a; font-weight:800;}
+  .greet{
+    background:var(--card); border-radius:18px; padding:22px 20px; text-align:center;
+    box-shadow:0 6px 20px rgba(60,120,200,.08); border-top:5px solid var(--sky);
+  }
+  .greet .g-main{font-size:16px; font-weight:800; line-height:1.9; color:var(--ink);}
+  .greet .g-main b{color:var(--accent);}
+  .greet .g-sub{
+    margin-top:14px; font-size:14px; font-weight:700; line-height:1.9; color:#43597a;
+  }
 </style>
 </head>
 <body>
@@ -214,6 +223,14 @@
   </header>
 
   <div class="wrap">
+
+    <!-- ごあいさつ -->
+    <section id="greeting">
+      <div class="greet">
+        <p class="g-main">ともに戦い、ともに笑い、ときにぶつかりながら——<br>この合宿を通じて、<b>高槻妖精会の絆</b>をさらに深める最高の旅にしたいと思っています。</p>
+        <p class="g-sub">コートの上では一球入魂。日頃の練習の成果を信じて、たくさん勝ち星をつかみにいきましょう。<br>妖精たちの大暴れ、期待しています！🏸🔥</p>
+      </div>
+    </section>
 
     <!-- 開催概要 -->
     <section id="info">
